@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Container from './Container'
 
@@ -18,7 +18,7 @@ export default function Testimonials() {
   return (
     <section id="testimonios" className="py-10 md:py-12 bg-[var(--surface)]">
       <Container>
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -30,11 +30,11 @@ export default function Testimonials() {
           <p className="text-[var(--text-muted)] mt-4 text-base font-light max-w-md mx-auto">
             Negocios reales en Buenos Aires que convirtieron mejor.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid grid-cols-1 md:grid-cols-1 gap-4 items-stretch max-w-md mx-auto">
           {testimonials.map((t, i) => (
-            <motion.div
+            <m.div
               key={t.name}
               initial={{ opacity: 0, y: 36 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -53,7 +53,7 @@ export default function Testimonials() {
                   {t.role} · <span className="text-white/30">{t.location}</span>
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </Container>

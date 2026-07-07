@@ -1,4 +1,4 @@
-import { motion, useInView, useScroll, useMotionValueEvent } from 'framer-motion'
+import { m, useInView, useScroll, useMotionValueEvent } from 'framer-motion'
 import { useRef, useState, useEffect } from 'react'
 import Container from './Container'
 
@@ -104,7 +104,7 @@ export default function Process() {
   return (
     <section id="proceso" className="py-10 md:py-12 bg-[var(--surface)]">
       <Container>
-        <motion.div
+        <m.div
           ref={titleRef}
           initial={{ opacity: 0, y: 28 }}
           animate={titleInView ? { opacity: 1, y: 0 } : {}}
@@ -116,7 +116,7 @@ export default function Process() {
           <p className="text-[var(--text-muted)] mt-4 text-base font-light leading-relaxed">
             Entrega en tiempo y forma.
           </p>
-        </motion.div>
+        </m.div>
 
         <div ref={gridRef} className="relative">
           {linePath && (
@@ -124,7 +124,7 @@ export default function Process() {
               className="absolute inset-0 pointer-events-none"
               style={{ width: '100%', height: '100%', zIndex: -1 }}
             >
-              <motion.path
+              <m.path
                 key={linePath}
                 d={linePath}
                 fill="none"

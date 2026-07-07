@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 
 export default function NotFound() {
@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <main className="min-h-screen flex items-center justify-center px-6">
       <div className="text-center max-w-md">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -54,7 +54,7 @@ export default function NotFound() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </main>
   )

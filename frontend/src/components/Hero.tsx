@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useRef, useState, useEffect } from 'react'
 import Container from './Container'
 
@@ -40,7 +40,7 @@ export default function Hero() {
       <Container className="pt-6 pb-10 md:pt-10 md:pb-12 relative z-10 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
         {/* Left: text */}
         <div className="flex flex-col max-md:contents md:col-start-1 md:row-start-1">
-          <motion.h1
+          <m.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -49,39 +49,39 @@ export default function Hero() {
             <span className="text-[1.1em]">Tu negocio</span><br />
               <span className="font-medium text-hero">merece</span><br />
               <span className="text-[1.1em]">más consultas.</span>
-            </motion.h1>
+            </m.h1>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.6 }}
             className="text-[var(--text-muted)] text-base mb-6 leading-relaxed font-light max-md:order-1"
           >
             <span className="text-white/90 font-medium">Guayafood</span> pasó de vender solo por Instagram a tener un sitio propio que cobra y ordena los pedidos solo.
-          </motion.p>
+          </m.p>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.5 }}
             className="flex gap-3 flex-wrap justify-center md:justify-start max-md:order-3 max-md:mt-6"
           >
-            <motion.a
+            <m.a
               href="#contacto"
               initial="idle"
               whileHover="hover"
               className="relative bg-[var(--accent)] text-black text-sm md:text-base font-semibold px-7 py-3.5 rounded-full hover:bg-white transition-colors duration-200 cursor-pointer block overflow-hidden"
             >
               <div className="relative flex items-center justify-center">
-                <motion.span
+                <m.span
                   variants={{
                     idle: { opacity: 1, y: 0, scale: 1 },
                     hover: { opacity: 0, y: 6, scale: 0.6, transition: { duration: 0.2 } },
                   }}
                 >
                   Hablemos
-                </motion.span>
-                <motion.svg
+                </m.span>
+                <m.svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -100,17 +100,17 @@ export default function Hero() {
                   }}
                 >
                   <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
-                </motion.svg>
+                </m.svg>
               </div>
-            </motion.a>
-            <motion.a
+            </m.a>
+            <m.a
               href="#servicios"
               initial="idle"
               whileHover="hover"
               className="relative border border-[var(--border)] text-white/70 text-sm md:text-base px-7 py-3.5 rounded-md hover:border-white/30 hover:text-white transition-colors duration-200 cursor-pointer block overflow-hidden"
             >
               Ver servicios{' '}
-              <motion.span
+              <m.span
                 className="inline-block"
                 variants={{
                   idle: { x: 0, opacity: 1 },
@@ -118,18 +118,16 @@ export default function Hero() {
                 }}
               >
                 →
-              </motion.span>
-            </motion.a>
-          </motion.div>
+              </m.span>
+            </m.a>
+          </m.div>
         </div>
 
         {/* Right: video mockup */}
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="relative max-md:order-2 max-md:mt-6"
-        >
+        {/* Sin animación de entrada: monta en su posición final mostrando el
+            poster (mismo webp que el placeholder LCP inyectado en vite.config.ts)
+            → el swap del placeholder a React es imperceptible, sin parpadeo. */}
+        <div className="relative max-md:order-2 max-md:mt-6">
           <div className="perspective-[1000px] group">
             <div className="relative [transform-style:preserve-3d] transition-transform duration-700 border border-white/[0.08] bg-black shadow-2xl group-hover:[transform:rotateY(180deg)]">
               {/* Front: video */}
@@ -161,7 +159,7 @@ export default function Hero() {
             </div>
           </div>
           <div className="absolute -bottom-4 left-10 right-10 h-8 rounded-full bg-black/40 blur-xl" />
-        </motion.div>
+        </div>
       </Container>
     </section>
   )

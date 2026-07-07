@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Container from './Container'
 
@@ -19,7 +19,7 @@ export default function Portfolio() {
   return (
     <section id="portfolio" className="py-10 md:py-12">
       <Container>
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -31,11 +31,11 @@ export default function Portfolio() {
           <p className="text-[var(--text-muted)] mt-4 text-base font-light max-w-md mx-auto">
             Proyectos reales, resultados concretos.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid grid-cols-1 md:grid-cols-1 gap-4 items-stretch max-w-md mx-auto">
           {projects.map((p, i) => (
-            <motion.article
+            <m.article
               key={p.name}
               initial={{ opacity: 0, y: 36 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -62,16 +62,16 @@ export default function Portfolio() {
                   ))}
                 </div>
 
-                <motion.a
+                <m.a
                   href="#contacto"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold bg-[var(--accent)] text-black py-2.5 rounded-full hover:bg-white transition-colors duration-200 cursor-pointer"
                 >
                   Ver proyecto ↗
-                </motion.a>
+                </m.a>
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </Container>

@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 import Container from './Container'
 
@@ -47,15 +47,15 @@ function AccordionItem({ q, a, isOpen, onToggle }: { q: string; a: string; isOpe
         <span className={`text-sm font-medium transition-colors duration-200 ${isOpen ? 'text-white' : 'text-white/60 group-hover:text-white/90'}`}>
           {q}
         </span>
-        <motion.span
+        <m.span
           animate={{ rotate: isOpen ? 45 : 0 }}
           transition={{ duration: 0.2 }}
           className={`text-lg shrink-0 ml-4 ${isOpen ? 'text-[var(--accent)]' : 'text-white/30'}`}
         >
           +
-        </motion.span>
+        </m.span>
       </button>
-      <motion.div
+      <m.div
         initial={false}
         animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
         transition={{ duration: 0.25, ease: 'easeInOut' }}
@@ -64,7 +64,7 @@ function AccordionItem({ q, a, isOpen, onToggle }: { q: string; a: string; isOpe
         <p className="text-sm text-[var(--text-muted)] leading-relaxed pb-4 pr-8 max-w-prose">
           {a}
         </p>
-      </motion.div>
+      </m.div>
     </div>
   )
 }
@@ -88,7 +88,7 @@ export default function FAQ() {
     <section id="faq" className="py-6 md:py-8">
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       <Container>
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -102,9 +102,9 @@ export default function FAQ() {
           <p className="text-[var(--text-muted)] mt-2 text-sm font-light max-w-lg mx-auto">
             Todo lo que necesitás saber antes de dar el paso.
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.2, duration: 0.5 }}
@@ -119,7 +119,7 @@ export default function FAQ() {
               onToggle={() => setOpenIndex(openIndex === i ? null : i)}
             />
           ))}
-        </motion.div>
+        </m.div>
       </Container>
     </section>
   )

@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Container from './Container'
 
@@ -19,7 +19,7 @@ export default function Solution() {
     <section id="solucion" className="py-10 md:py-12 bg-[var(--surface)]">
       <Container>
         <div ref={ref} className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -36 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
@@ -34,16 +34,16 @@ export default function Solution() {
               No vendemos diseño. Construimos el sistema que convierte
               tu tráfico en consultas reales, todos los días.
             </p>
-          </motion.div>
+          </m.div>
 
-          <motion.ul
+          <m.ul
             initial={{ opacity: 0, x: 36 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-0"
           >
             {deliverables.map((d, i) => (
-              <motion.li
+              <m.li
                 key={i}
                 initial={{ opacity: 0, x: 16 }}
                 animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -52,9 +52,9 @@ export default function Solution() {
               >
                 <span className="text-[var(--accent)] font-bold shrink-0 mt-0.5 text-base">✓</span>
                 {d}
-              </motion.li>
+              </m.li>
             ))}
-          </motion.ul>
+          </m.ul>
         </div>
       </Container>
     </section>

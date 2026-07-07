@@ -33,6 +33,7 @@ export default function BgTexture() {
   useEffect(() => {
     const canvas = canvasRef.current!
     const ctx = canvas.getContext('2d')!
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let animId: number
     let lines: WaveLine[] = []
     let time = 0
@@ -41,6 +42,9 @@ export default function BgTexture() {
       canvas.width = window.innerWidth
       canvas.height = window.innerHeight
       initLines()
+      // El canvas se limpia al redimensionar; en reduced-motion no hay loop que
+      // lo repinte, así que redibujamos el frame estático a mano.
+      if (reduce) render()
     }
 
     function initLines() {
@@ -69,13 +73,11 @@ export default function BgTexture() {
     }
 
     let hidden = false
-
     const onVis = () => { hidden = document.hidden }
-    document.addEventListener('visibilitychange', onVis)
 
-    const draw = () => {
-      time += 0.008
-      if (hidden) { animId = requestAnimationFrame(draw); return }
+    // Pinta un frame; NO avanza el tiempo ni encola rAF. Reutilizado por el loop
+    // y por el frame estático de reduced-motion.
+    const render = () => {
       const mx = mouseRef.current.x
       const my = mouseRef.current.y
       const vel = mouseRef.current.v
@@ -99,14 +101,27 @@ export default function BgTexture() {
         ctx.lineWidth = 1.2
         ctx.stroke()
       }
+    }
 
+    const draw = () => {
+      time += 0.008
+      if (hidden) { animId = requestAnimationFrame(draw); return }
+      render()
       animId = requestAnimationFrame(draw)
     }
 
     resize()
-    draw()
     window.addEventListener('resize', resize)
-    window.addEventListener('mousemove', onMouse, { passive: true })
+
+    if (reduce) {
+      // prefers-reduced-motion: un único frame estático, sin loop ni listeners de
+      // movimiento (mismo espíritu que la pausa por document.hidden, no lo duplica).
+      render()
+    } else {
+      document.addEventListener('visibilitychange', onVis)
+      window.addEventListener('mousemove', onMouse, { passive: true })
+      draw()
+    }
 
     return () => {
       cancelAnimationFrame(animId)
@@ -118,6 +133,9 @@ export default function BgTexture() {
 
   // ── Orb float + scroll parallax ─────────────────────────────────────────────
   useEffect(() => {
+    // prefers-reduced-motion: orbes estáticos, sin float (animejs) ni parallax.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     const anims = floatRefs.current.map((el, i) => {
       if (!el) return null
       const { dur } = ORBS[i]

@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema'
@@ -73,7 +73,7 @@ export default function Contact() {
     <section id="contacto" className="py-10 md:py-12">
       <Container>
         <div style={{ maxWidth: '36rem', marginLeft: 'auto', marginRight: 'auto' }}>
-          <motion.div
+          <m.div
             ref={ref}
             initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -85,10 +85,10 @@ export default function Contact() {
             <p className="text-[var(--text-muted)] mt-3 text-base font-light">
               Contanos tu negocio y te respondemos en menos de 24&nbsp;horas.
             </p>
-          </motion.div>
+          </m.div>
 
           {status === 'ok' ? (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               className="text-center py-12 border border-[var(--accent)]/20 rounded-2xl bg-[var(--accent)]/[0.03]"
@@ -96,9 +96,9 @@ export default function Contact() {
               <p className="text-2xl mb-3">✓</p>
               <p className="text-lg font-bold">¡Mensaje enviado!</p>
               <p className="text-[var(--text-muted)] mt-2 text-sm">Te contactamos pronto.</p>
-            </motion.div>
+            </m.div>
           ) : (
-            <motion.form
+            <m.form
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.15, duration: 0.6 }}
@@ -128,7 +128,7 @@ export default function Contact() {
                 />
                 {errors.message && <p className="text-red-400 text-xs mt-1 ml-1">{errors.message.message}</p>}
               </div>
-              <motion.button
+              <m.button
                 type="submit"
                 disabled={status === 'loading'}
                 whileHover={status === 'loading' ? {} : { scale: 1.02 }}
@@ -137,7 +137,7 @@ export default function Contact() {
               >
                 {status === 'loading' ? (
                   <span className="flex items-center justify-center gap-2">
-                    <motion.span
+                    <m.span
                       animate={{ rotate: 360 }}
                       transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
                       className="inline-block w-4 h-4 border-2 border-black/30 border-t-black rounded-full"
@@ -145,7 +145,7 @@ export default function Contact() {
                     Enviando...
                   </span>
                 ) : 'Enviar mensaje'}
-              </motion.button>
+              </m.button>
               {status === 'error' && (
                 <div className="text-center mt-1">
                   <p className="text-red-400 text-xs">{errorMsg}</p>
@@ -154,7 +154,7 @@ export default function Contact() {
                   </a>
                 </div>
               )}
-            </motion.form>
+            </m.form>
           )}
 
           <div className="mt-6 flex flex-col items-center gap-3">

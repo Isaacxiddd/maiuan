@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Container from './Container'
 
@@ -25,7 +25,7 @@ export default function Insight() {
   return (
     <section id="insight" className="py-10 md:py-12">
       <Container>
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 32 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -41,11 +41,11 @@ export default function Insight() {
           <p className="text-[var(--text-muted)] mt-4 text-base font-light leading-relaxed">
             Seis señales de que tu presencia digital no está generando consultas.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {signals.map((s, i) => (
-            <motion.div
+            <m.div
               key={i}
               initial={{ opacity: 0, y: 28 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -54,7 +54,7 @@ export default function Insight() {
             >
               <span className="text-[var(--accent)]">{s.icon}</span>
               <p className="text-white/70 text-xs leading-relaxed">{s.text}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </Container>

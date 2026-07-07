@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Container from './Container'
 
@@ -36,7 +36,7 @@ export default function Services() {
   return (
     <section id="servicios" className="py-6 md:py-8">
       <Container>
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -50,11 +50,11 @@ export default function Services() {
           <p className="text-[var(--text-muted)] mt-2 text-sm font-light max-w-lg mx-auto">
             Diseñado para negocios que quieren crecer.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2 items-stretch">
           {plans.map((p, i) => (
-            <motion.div
+            <m.div
               key={p.name}
               initial={{ opacity: 0, y: 36 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -84,7 +84,7 @@ export default function Services() {
 
               {/* CTA */}
               <div className="px-4 pb-3">
-                <motion.a
+                <m.a
                   href="#contacto"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
@@ -95,9 +95,9 @@ export default function Services() {
                   }`}
                 >
                   {p.cta}
-                </motion.a>
+                </m.a>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 

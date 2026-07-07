@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { LazyMotion, domAnimation } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Landing from './pages/Landing'
 import NotFound from './pages/NotFound'
@@ -26,16 +27,22 @@ export default function App() {
     <BrowserRouter>
       <SEOByRoute />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/servicios" element={<Landing />} />
-        <Route path="/que-hacemos" element={<Landing />} />
-        <Route path="/trabajos" element={<Landing />} />
-        <Route path="/contacto" element={<Landing />} />
-        <Route path="/faq" element={<Landing />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      {/* LazyMotion + `m` components: carga solo las features `domAnimation`
+          (animaciones + variants + gestos hover/tap), ~15KB en vez del bundle
+          `motion` completo (~45KB). `strict` prohíbe `motion.*` → todo el árbol
+          usa `m.*`. No se usa drag/layout, por eso domAnimation y no domMax. */}
+      <LazyMotion features={domAnimation} strict>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/servicios" element={<Landing />} />
+          <Route path="/que-hacemos" element={<Landing />} />
+          <Route path="/trabajos" element={<Landing />} />
+          <Route path="/contacto" element={<Landing />} />
+          <Route path="/faq" element={<Landing />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </LazyMotion>
     </BrowserRouter>
   )
 }

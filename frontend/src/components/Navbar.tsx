@@ -1,4 +1,4 @@
-import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
+import { m, useScroll, useMotionValueEvent } from 'framer-motion'
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import MaiuanLogo from './MaiuanLogo'
@@ -93,7 +93,7 @@ export default function Navbar() {
   const showPill = pill.width > 0
 
   return (
-    <motion.header
+    <m.header
       initial={{ y: -72, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -108,7 +108,7 @@ export default function Navbar() {
           <MaiuanLogo />
         </div>
 
-        <motion.nav
+        <m.nav
           ref={navRef}
           className="hidden md:flex items-center gap-1 relative"
           initial="hidden"
@@ -116,7 +116,7 @@ export default function Navbar() {
           variants={{ visible: { transition: { staggerChildren: 0.05, delayChildren: 0.15 } } }}
         >
           {showPill && (
-            <motion.div
+            <m.div
               className="absolute top-0 bottom-0 rounded-full bg-[var(--accent)]/[0.12] pointer-events-none"
               animate={{ left: pill.left, width: pill.width }}
               transition={{ type: 'spring', stiffness: 350, damping: 30 }}
@@ -126,7 +126,7 @@ export default function Navbar() {
           {navLinks.map(({ label, section, path }, i) => {
             const isActive = currentPath === path
             return (
-              <motion.a
+              <m.a
                 key={path}
                 ref={el => { linkRefs.current[i] = el }}
                 href={path}
@@ -143,10 +143,10 @@ export default function Navbar() {
                     isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
-              </motion.a>
+              </m.a>
             )
           })}
-        </motion.nav>
+        </m.nav>
 
         <a
           href="https://instagram.com/maiuan.ar"
@@ -157,6 +157,6 @@ export default function Navbar() {
           @maiuan.ar ↗
         </a>
       </div>
-    </motion.header>
+    </m.header>
   )
 }
