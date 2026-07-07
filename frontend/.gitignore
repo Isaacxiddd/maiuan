@@ -27,3 +27,9 @@ dist-ssr
 *.sw?
 
 .vercel
+
+# Memoria interna de planificación del arquitecto — no versionar
+.arquitecto/
+
+# Artefactos de corridas locales de Playwright
+test-results/
