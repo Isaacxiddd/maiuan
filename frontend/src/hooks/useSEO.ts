@@ -5,7 +5,7 @@ const baseUrl = 'https://maiuan.com'
 const routeMeta: Record<string, { title: string; description: string }> = {
   '/': {
     title: 'maiuan · Landing pages que convierten',
-    description: 'maiuan — Landing pages que convierten visitantes en clientes. Diseñamos tu presencia digital en Buenos Aires.',
+    description: 'Maiuan es un emprendimiento tecnológico especializado en landing pages, sitios web y sistemas a medida para empresas. Convertimos visitantes en clientes mediante diseño, automatización e integración de herramientas digitales.',
   },
   '/servicios': {
     title: 'Planes de landing pages · maiuan',
