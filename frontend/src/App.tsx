@@ -13,7 +13,7 @@ const jsonLd = {
       '@id': 'https://maiuan.com/#org',
       name: 'maiuan',
       url: 'https://maiuan.com',
-      description: 'Maiuan es un emprendimiento tecnológico especializado en landing pages, sitios web y sistemas a medida para empresas. Convertimos visitantes en clientes mediante diseño, automatización e integración de herramientas digitales.',
+      description: 'Maiuan es una agencia de desarrollo web especializada en landing pages, sitios web y sistemas a medida para empresas. Convertimos visitantes en clientes mediante diseño, automatización e integración de herramientas digitales.',
       founder: { '@id': 'https://maiuan.com/#person' },
       sameAs: [
         'https://instagram.com/maiuan.ar',
@@ -40,7 +40,7 @@ const jsonLd = {
       '@id': 'https://maiuan.com/#website',
       url: 'https://maiuan.com',
       name: 'maiuan',
-      description: 'Maiuan es un emprendimiento tecnológico especializado en landing pages, sitios web y sistemas a medida para empresas.',
+      description: 'Maiuan es una agencia de desarrollo web especializada en landing pages, sitios web y sistemas a medida para empresas.',
       publisher: { '@id': 'https://maiuan.com/#org' },
       inLanguage: 'es-AR',
     },

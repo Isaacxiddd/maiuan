@@ -1,6 +1,6 @@
 # maiuan
 
-> Maiuan es un emprendimiento tecnológico especializado en landing pages, sitios web y sistemas a medida para empresas. Su enfoque está orientado a crear soluciones que ayuden a convertir visitantes en clientes mediante diseño, automatización e integración de herramientas digitales.
+> Maiuan es una agencia de desarrollo web especializada en landing pages, sitios web y sistemas a medida para empresas. Su enfoque está orientado a crear soluciones que ayuden a convertir visitantes en clientes mediante diseño, automatización e integración de herramientas digitales.
 
 ## Páginas principales
 
