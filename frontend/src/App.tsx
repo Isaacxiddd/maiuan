@@ -7,12 +7,43 @@ import { useSEO } from './hooks/useSEO'
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'maiuan',
-  url: 'https://maiuan.com',
-  sameAs: [
-    'https://instagram.com/maiuan.ar',
-    'https://linkedin.com/company/maiuan',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://maiuan.com/#org',
+      name: 'maiuan',
+      url: 'https://maiuan.com',
+      description: 'Landing pages que convierten visitantes en clientes. Diseñamos tu presencia digital en Buenos Aires.',
+      founder: { '@id': 'https://maiuan.com/#person' },
+      sameAs: [
+        'https://instagram.com/maiuan.ar',
+        'https://linkedin.com/company/maiuan',
+        'https://www.wikidata.org/wiki/Q140460423',
+      ],
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://maiuan.com/#person',
+      name: 'Isaac Jose Garcia Marquez',
+      givenName: 'Isaac Jose',
+      familyName: 'Garcia Marquez',
+      jobTitle: 'Fundador & Desarrollador',
+      worksFor: { '@id': 'https://maiuan.com/#org' },
+      url: 'https://maiuan.com',
+      sameAs: [
+        'https://linkedin.com/company/maiuan',
+        'https://www.wikidata.org/wiki/Q140460429',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://maiuan.com/#website',
+      url: 'https://maiuan.com',
+      name: 'maiuan',
+      description: 'Landing pages que convierten visitantes en clientes.',
+      publisher: { '@id': 'https://maiuan.com/#org' },
+      inLanguage: 'es-AR',
+    },
   ],
 }
 
